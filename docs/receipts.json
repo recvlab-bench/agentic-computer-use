@@ -1,0 +1,191 @@
+{
+  "kwin": {
+    "altered_rejections": 8,
+    "guest_rejections": 8,
+    "intact_passes": 1,
+    "precheck_failures": 4,
+    "trials": [
+      {
+        "busy": 2,
+        "busy_delivered": 0,
+        "cases": 6,
+        "common_presses": [
+          57,
+          15,
+          14,
+          15
+        ],
+        "fresh_length": 9,
+        "gtk4": 2,
+        "held_keys": 0,
+        "label": "Default 1",
+        "last_primary_minus_grant_us": 10339243,
+        "old_keys": 0,
+        "overlap_ms": 13391,
+        "passed": 6,
+        "pointer_changes": 0,
+        "pointer_equal": true,
+        "primary_expected": 182,
+        "primary_received": 182,
+        "qt6": 2,
+        "shared_busy": [
+          10,
+          10
+        ],
+        "shared_delivered": 0,
+        "switches": 47
+      },
+      {
+        "busy": 2,
+        "busy_delivered": 0,
+        "cases": 6,
+        "common_presses": [
+          58,
+          15,
+          14,
+          15
+        ],
+        "fresh_length": 9,
+        "gtk4": 2,
+        "held_keys": 0,
+        "label": "Default 2",
+        "last_primary_minus_grant_us": 10271208,
+        "old_keys": 0,
+        "overlap_ms": 13386,
+        "passed": 6,
+        "pointer_changes": 0,
+        "pointer_equal": true,
+        "primary_expected": 182,
+        "primary_received": 182,
+        "qt6": 2,
+        "shared_busy": [
+          10,
+          10
+        ],
+        "shared_delivered": 0,
+        "switches": 47
+      },
+      {
+        "busy": 2,
+        "busy_delivered": 0,
+        "cases": 6,
+        "common_presses": [
+          55,
+          14,
+          14,
+          14
+        ],
+        "fresh_length": 10,
+        "gtk4": 2,
+        "held_keys": 0,
+        "label": "Variant A",
+        "last_primary_minus_grant_us": -104725,
+        "old_keys": 0,
+        "overlap_ms": 12727,
+        "passed": 6,
+        "pointer_changes": 0,
+        "pointer_equal": true,
+        "primary_expected": 159,
+        "primary_received": 159,
+        "qt6": 2,
+        "shared_busy": [
+          10,
+          10
+        ],
+        "shared_delivered": 0,
+        "switches": 44
+      },
+      {
+        "busy": 2,
+        "busy_delivered": 0,
+        "cases": 6,
+        "common_presses": [
+          66,
+          17,
+          16,
+          17
+        ],
+        "fresh_length": 10,
+        "gtk4": 2,
+        "held_keys": 0,
+        "label": "Variant B",
+        "last_primary_minus_grant_us": 2457880,
+        "old_keys": 0,
+        "overlap_ms": 15167,
+        "passed": 6,
+        "pointer_changes": 0,
+        "pointer_equal": true,
+        "primary_expected": 155,
+        "primary_received": 155,
+        "qt6": 2,
+        "shared_busy": [
+          10,
+          10
+        ],
+        "shared_delivered": 0,
+        "switches": 46
+      }
+    ]
+  },
+  "offscreen": {
+    "crossed_rejected": 6,
+    "failed": 0,
+    "missing_rejected": 2,
+    "passed": 55,
+    "skipped": 0,
+    "trials": [
+      {
+        "clicks": 1,
+        "edits": 219,
+        "label": "Meadow",
+        "move_detected": true,
+        "outcomes": {
+          "busy": 2,
+          "delivered": 208,
+          "duplicate": 2,
+          "partial": 1,
+          "stale": 1,
+          "unknown": 1
+        },
+        "primary": 142,
+        "sentinel": 0,
+        "stable_pairs": 3
+      },
+      {
+        "clicks": 1,
+        "edits": 228,
+        "label": "Held-out A",
+        "move_detected": true,
+        "outcomes": {
+          "busy": 2,
+          "delivered": 220,
+          "duplicate": 2,
+          "partial": 1,
+          "stale": 1,
+          "unknown": 1
+        },
+        "primary": 149,
+        "sentinel": 0,
+        "stable_pairs": 3
+      },
+      {
+        "clicks": 1,
+        "edits": 226,
+        "label": "Held-out B",
+        "move_detected": true,
+        "outcomes": {
+          "busy": 2,
+          "delivered": 220,
+          "duplicate": 2,
+          "partial": 1,
+          "stale": 1,
+          "unknown": 1
+        },
+        "primary": 155,
+        "sentinel": 0,
+        "stable_pairs": 3
+      }
+    ]
+  },
+  "schema": 1
+}

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Desktop receiver measurements v1",
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kwin",
+    "offscreen",
+    "schema"
+  ],
+  "properties": {
+    "kwin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "altered_rejections",
+        "guest_rejections",
+        "intact_passes",
+        "precheck_failures",
+        "trials"
+      ],
+      "properties": {
+        "altered_rejections": {
+          "$ref": "#/$defs/count"
+        },
+        "guest_rejections": {
+          "$ref": "#/$defs/count"
+        },
+        "intact_passes": {
+          "$ref": "#/$defs/count"
+        },
+        "precheck_failures": {
+          "$ref": "#/$defs/count"
+        },
+        "trials": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "busy",
+              "busy_delivered",
+              "cases",
+              "common_presses",
+              "fresh_length",
+              "gtk4",
+              "held_keys",
+              "label",
+              "last_primary_minus_grant_us",
+              "old_keys",
+              "overlap_ms",
+              "passed",
+              "pointer_changes",
+              "pointer_equal",
+              "primary_expected",
+              "primary_received",
+              "qt6",
+              "shared_busy",
+              "shared_delivered",
+              "switches"
+            ],
+            "properties": {
+              "busy": {
+                "$ref": "#/$defs/count"
+              },
+              "busy_delivered": {
+                "$ref": "#/$defs/count"
+              },
+              "cases": {
+                "$ref": "#/$defs/count"
+              },
+              "common_presses": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "$ref": "#/$defs/count"
+                }
+              },
+              "fresh_length": {
+                "$ref": "#/$defs/count"
+              },
+              "gtk4": {
+                "$ref": "#/$defs/count"
+              },
+              "held_keys": {
+                "$ref": "#/$defs/count"
+              },
+              "label": {
+                "enum": [
+                  "Default 1",
+                  "Default 2",
+                  "Variant A",
+                  "Variant B"
+                ]
+              },
+              "last_primary_minus_grant_us": {
+                "type": "integer"
+              },
+              "old_keys": {
+                "$ref": "#/$defs/count"
+              },
+              "overlap_ms": {
+                "$ref": "#/$defs/count"
+              },
+              "passed": {
+                "$ref": "#/$defs/count"
+              },
+              "pointer_changes": {
+                "$ref": "#/$defs/count"
+              },
+              "pointer_equal": {
+                "type": "boolean"
+              },
+              "primary_expected": {
+                "$ref": "#/$defs/count"
+              },
+              "primary_received": {
+                "$ref": "#/$defs/count"
+              },
+              "qt6": {
+                "$ref": "#/$defs/count"
+              },
+              "shared_busy": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "$ref": "#/$defs/count"
+                }
+              },
+              "shared_delivered": {
+                "$ref": "#/$defs/count"
+              },
+              "switches": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        }
+      }
+    },
+    "offscreen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crossed_rejected",
+        "failed",
+        "missing_rejected",
+        "passed",
+        "skipped",
+        "trials"
+      ],
+      "properties": {
+        "crossed_rejected": {
+          "$ref": "#/$defs/count"
+        },
+        "failed": {
+          "$ref": "#/$defs/count"
+        },
+        "missing_rejected": {
+          "$ref": "#/$defs/count"
+        },
+        "passed": {
+          "$ref": "#/$defs/count"
+        },
+        "skipped": {
+          "$ref": "#/$defs/count"
+        },
+        "trials": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clicks",
+              "edits",
+              "label",
+              "move_detected",
+              "outcomes",
+              "primary",
+              "sentinel",
+              "stable_pairs"
+            ],
+            "properties": {
+              "clicks": {
+                "$ref": "#/$defs/count"
+              },
+              "edits": {
+                "$ref": "#/$defs/count"
+              },
+              "label": {
+                "enum": [
+                  "Meadow",
+                  "Held-out A",
+                  "Held-out B"
+                ]
+              },
+              "move_detected": {
+                "type": "boolean"
+              },
+              "outcomes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "busy",
+                  "delivered",
+                  "duplicate",
+                  "partial",
+                  "stale",
+                  "unknown"
+                ],
+                "properties": {
+                  "busy": {
+                    "$ref": "#/$defs/count"
+                  },
+                  "delivered": {
+                    "$ref": "#/$defs/count"
+                  },
+                  "duplicate": {
+                    "$ref": "#/$defs/count"
+                  },
+                  "partial": {
+                    "$ref": "#/$defs/count"
+                  },
+                  "stale": {
+                    "$ref": "#/$defs/count"
+                  },
+                  "unknown": {
+                    "$ref": "#/$defs/count"
+                  }
+                }
+              },
+              "primary": {
+                "$ref": "#/$defs/count"
+              },
+              "sentinel": {
+                "$ref": "#/$defs/count"
+              },
+              "stable_pairs": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        }
+      }
+    },
+    "schema": {
+      "const": 1
+    }
+  }
+}

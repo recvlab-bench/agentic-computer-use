@@ -1,0 +1,13 @@
+# Source and media terms
+
+The original work in this repository, including the benchmark, packaging, documentation, verification tools and workflows, is licensed under **GPL-2.0-or-later**. See [COPYING](COPYING). Keep the original file headers, exceptions, notices and license alternatives intact.
+
+| Asset | Where to find its terms |
+| --- | --- |
+| [Qt benchmark](artifacts/desktop-receiver-bench.tar) | `desktop-receiver-bench/LICENSE.md` and `LICENSES/` inside that archive. |
+| [Who gets to type? (original silent capture)](artifacts/demo.mp4) and [24 s edit](media/who-gets-to-type.mp4) / [preview GIF](media/preview.gif) | [Who gets to type?](artifacts/demo.mp4) by **recvlab-bench**, Agentic Computer Use, original recording, is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The silent archive shows the first default scene; the 24 s MP4 and GIF are cropped, captioned derivative edits. The desktop interface and system fonts shown come from standard open-source Arch Linux and KDE packages in the guest. |
+| [Three cursors, one desktop (23 s 1080p MP4)](media/real-plasma-desktop-demo.mp4), [4K MP4 (2× upscaled)](media/real-plasma-desktop-demo-4k.mp4), [looping preview GIF](media/teaser-preview.gif) and [poster PNG](media/real-plasma-desktop-poster.png) | Original recordings and derived renders by **recvlab-bench**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Captured at 1920×1080 in a controlled modified KDE Plasma 6 guest running standard open-source applications (Kate, Firefox, LibreOffice Calc) and Breeze/Noto/Liberation assets. The 4K MP4 is upscaled 2× to 3840×2160. |
+| [Agents that help each other (26 s 1080p MP4)](media/agents-help-each-other.mp4), [looping preview GIF](media/agents-help-each-other-preview.gif) and [poster PNG](media/agents-help-each-other-poster.png) | Original recording and derived renders by **recvlab-bench**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Captured at 1920×1080 in a controlled modified KDE Plasma 6 guest running standard open-source applications (LibreOffice Calc, KolourPaint, GNOME Chess) and Breeze/Noto/Liberation assets. |
+| [Social card](docs/social-card.png) and [help-moment image](docs/help-moment.png) | Stills from Agents that help each other, by **recvlab-bench**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+
+The source archive contains its own attributions. The media designation does not change the source terms or grant rights to separate third-party works. External tools, dependencies and guest images retain their own terms. Checksums identify the included bytes. They do not authenticate the publisher.

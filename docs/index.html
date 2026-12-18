@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Agentic Computer Use: multi-agent computer use on Linux. An offline scorecard for open safety benchmarks, starting with a lost-reply test.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agentic Computer Use: multi-agent computer use on Linux · scorecard">
+<meta property="og:description" content="Agentic Computer Use: multi-agent computer use on Linux. An offline scorecard for open safety benchmarks, starting with a lost-reply test.">
+<meta property="og:url" content="https://recvlab-bench.github.io/agentic-computer-use/">
+<meta property="og:image" content="https://recvlab-bench.github.io/agentic-computer-use/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agentic Computer Use: multi-agent computer use on Linux · scorecard">
+<meta name="twitter:description" content="Agentic Computer Use: multi-agent computer use on Linux. An offline scorecard for open safety benchmarks, starting with a lost-reply test.">
+<meta name="twitter:image" content="https://recvlab-bench.github.io/agentic-computer-use/social-card.png">
+<title>Agentic Computer Use: multi-agent computer use on Linux · scorecard</title>
+<style>
+@layer base, layout, data;
+@layer base {
+  :root { --ink:#142e36; --soft:#45616a; --sea:#08685e; --paper:#f8f8f3; --line:#cbd6d1;
+    --mono:ui-monospace,"DejaVu Sans Mono",monospace; color:var(--ink); background:var(--paper);
+    font:100%/1.55 system-ui,sans-serif }
+  * { box-sizing:border-box }
+  body,h1,h2,h3,p,figure,dl,dd,ul { margin:0 }
+  body { max-inline-size:75rem; margin-inline:auto; padding-inline:clamp(1rem,4vw,3rem) }
+  a { color:var(--sea); text-underline-offset:.2em; text-decoration-thickness:.09em }
+  a:hover { text-decoration-thickness:.16em }
+  :focus-visible { outline:.2rem solid #b64413; outline-offset:.25rem }
+  .sr,.skip:not(:focus) { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%) }
+  h1,h2,h3 { letter-spacing:-.04em; line-height:1.13; text-wrap:balance }
+  h1 { font-size:clamp(2.6rem,1rem + 4.5vw,4.7rem); letter-spacing:-.061em; margin-block:.19em .25em }
+  h2 { font-size:clamp(1.7rem,1.3rem + 1.5vw,2.4rem) }
+  h3 { font-size:1.16rem; letter-spacing:-.02em; margin-block-end:.5rem }
+  .label { font:700 .8rem/1.5 var(--mono); letter-spacing:.075em; text-transform:uppercase; color:var(--sea) }
+  p { max-inline-size:68ch; text-wrap:pretty }
+  section { border-block-start:1px solid var(--line); padding-block:2.3rem }
+  section > .label { margin-block-end:.5rem }
+  :where(.note,details p,footer) { color:var(--soft); font-size:.96rem }
+  .note { margin-block-start:.9rem }
+  summary { padding-block:.8rem; cursor:pointer; font-weight:650; color:var(--sea) }
+  details[open] summary { padding-block-end:.4rem }
+  details p + p { margin-block-start:.6rem }
+  details p:last-child { padding-block-end:1rem }
+}
+@layer layout {
+  header,nav,footer,.title { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.55rem 1.5rem }
+  header,footer { padding-block:1.2rem }
+  header { border-block-end:2px solid var(--ink) }
+  .name { font-weight:750; display:flex; align-items:center; gap:.7rem; letter-spacing:-.02em }
+  .mark { display:grid; grid-template-columns:repeat(2,.61rem); gap:.13rem; transform:rotate(-8deg) }
+  .mark i { block-size:.61rem; background:var(--sea) }
+  .mark i:last-child { background:#db702b }
+  nav a,footer a { display:inline-flex; min-block-size:2.75rem; align-items:center; font-weight:650; font-size:.94rem }
+  .replay h1 span { display:inline-block }
+  .replay { display:grid; grid-template-columns:1.04fr 1fr; align-items:center;
+    gap:clamp(1.6rem,4vw,4rem); padding-block:clamp(2rem,4vw,3.8rem); border:0 }
+  .replay .prompt { font-size:1.18rem; font-weight:710; margin-block-start:1rem }
+  .replay .note { max-inline-size:46ch }
+  .replay code { font-family:var(--mono); color:var(--sea); font-weight:700 }
+  .terminal { background:var(--ink); color:#f8fffa; border-radius:1rem;
+    padding:clamp(1.1rem,3vw,2.1rem); min-inline-size:0 }
+  .terminal summary { color:#b5f6df; font-size:1.06rem; padding-block:.93rem }
+  .terminal summary:hover { text-decoration:underline; text-underline-offset:.25em }
+  .terminal summary:focus-visible { outline-color:#ffb664 }
+  .terminal details { border-block-start:1px solid #476268 }
+  .terminal details[open] > summary { padding-block-end:.65rem }
+  .terminal details details { border:0 }
+  .terminal p { color:#e5efec; line-height:1.55; font-size:1rem }
+  .terminal b { color:#fff; font-family:var(--mono) }
+  .keys { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center;
+    justify-content:space-between; padding-block:.65rem 1.2rem }
+  .keys + .keys { border-block-start:1px solid #476268; padding-block-start:1.25rem }
+  .keys code { font-size:clamp(1.35rem,3vw,2rem); color:#10352e; background:#d6f7e9;
+    line-height:1.35; letter-spacing:.21em; padding:.15em .22em .22em .43em;
+    border-radius:.33em; min-inline-size:3.95em; white-space:nowrap }
+  .keys:first-child code { background:#f3f5ef }
+  .keys mark { background:#ffb664; color:#45270d; border-radius:.12em }
+  .provenance { display:flex; flex-wrap:wrap; gap:.33rem 1rem; font-size:.86rem;
+    padding-block:1rem; color:var(--soft); border-block:1px solid var(--line); overflow-wrap:anywhere }
+  .hero h2 { font-size:clamp(2.2rem,1rem + 4vw,3.65rem); margin-block:.19em .25em }
+  @media (max-width:52rem) { .replay { grid-template-columns:minmax(0,1fr) } }
+  @media (forced-colors:active) { .terminal,.keys code { border:1px solid } }
+  .hero { display:grid; grid-template-columns:1.12fr 1fr; gap:2.6rem; padding-block:clamp(2rem,4vw,3.8rem); align-items:center }
+  .intro { font-size:1.12rem; max-inline-size:44ch; color:var(--soft) }
+  .intro + .intro { margin-block-start:.8rem }
+  .puzzle h2 { margin-block:0 .6rem }
+  .puzzle { border-block-start:1px solid var(--line) }
+  .shot { display:block; min-inline-size:0; color:inherit; text-decoration:none }
+  .shot img { display:block; inline-size:100%; block-size:auto; border-radius:1rem; border:1px solid var(--line) }
+  .shot span { display:inline-flex; align-items:center; min-block-size:2.75rem; font-weight:650; color:var(--sea); text-decoration:underline; text-underline-offset:.2em }
+  figure { color:#fff; background:var(--ink); padding:clamp(1.2rem,2.9vw,2rem); border-radius:1rem }
+  figcaption { display:flex; gap:.4rem 1rem; align-items:baseline; flex-wrap:wrap; margin-block-end:1.1rem }
+  figcaption strong { font-size:2.5rem; letter-spacing:-.06em; line-height:1 }
+  .strip { display:grid; grid-template-columns:repeat(24,1fr); gap:.2rem }
+  .strip i { block-size:2.2rem; border-radius:.14rem }
+  .g0 { background:#72ddba } .g1 { background:#ffbe72 } .g2 { background:#91bfff } .g3 { background:#c7aff7 }
+  .legend { display:grid; grid-template-columns:1fr 1fr; gap:.45rem 1.25rem; padding:0; margin-block-start:1.3rem }
+  .legend li { display:flex; align-items:center; gap:.53rem; font-size:.9rem }
+  .legend span { inline-size:.64rem; block-size:.64rem; border-radius:.15rem; flex-shrink:0 }
+  .legend b { margin-inline-start:auto; font-family:var(--mono) }
+  .title { margin-block-end:1.25rem }
+  .title p { font:600 .85rem/1.6 var(--mono); color:var(--soft) }
+  .metrics,.issues { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem }
+  .metrics { padding-block:1rem 1.2rem }
+  .metrics div { border-inline-start:.2rem solid var(--sea); padding-inline-start:1rem }
+  .metrics dt { font-weight:600; color:var(--soft) }
+  .metrics dd { margin-block-start:.28rem; font-weight:710; font-size:1.3rem; line-height:1.2; letter-spacing:-.035em }
+  .issues { margin-block-start:1.5rem }
+  .issues p { font-size:.98rem }
+  .boundary { padding:1rem 1.25rem; background:#fff0d6; color:#53360e; border-inline-start:.22rem solid #bb6820;
+    max-inline-size:none; margin-block-start:1.3rem }
+  footer { border-block-start:1px solid var(--line); font-size:.9rem; padding-block-end:2rem }
+  @media (max-width:60rem) {
+    .hero { grid-template-columns:1fr; gap:1.6rem }
+    .intro { max-inline-size:60ch }
+    .issues { grid-template-columns:1fr }
+  }
+  @media (max-width:43rem) {
+    .metrics { grid-template-columns:1fr; gap:1.1rem }
+    header { padding-block-end:.6rem }
+    nav { gap:1.1rem }
+    .title { margin-block-end:.9rem }
+    .legend { grid-template-columns:1fr }
+  }
+}
+@layer data {
+  .scroll { overflow:auto; max-inline-size:100%; container-type:inline-size; border-block:1px solid var(--line) }
+  table { border-collapse:separate; border-spacing:0; inline-size:100%; white-space:nowrap; font-size:.96rem }
+  :where(th,td) { text-align:end; padding:.88rem .74rem }
+  thead { position:sticky; inset-block-start:0; z-index:1; color:#345159; background:#e9efeb; font-size:.9rem }
+  tbody th { position:sticky; inset-inline-start:0; background:var(--paper) }
+  th:first-child { text-align:start }
+  tbody tr + tr > * { border-block-start:1px solid var(--line) }
+  tbody td { font-family:var(--mono); font-size:.91rem }
+  tbody tr:hover > * { background:#edf6ef }
+  @container (width < 54rem) {
+    table,tbody,tr,th { display:block }
+    thead { display:none }
+    tbody th { background:#e9efeb; padding-block:.65rem; inset-block-start:0; z-index:1 }
+    td { display:flex; justify-content:space-between; gap:.8rem; white-space:normal; padding-block:.35rem }
+    td::before { content:attr(data-label); text-align:start; font:500 .92rem/1.45 system-ui,sans-serif; color:var(--soft) }
+    td:last-child { padding-block-end:.85rem }
+  }
+  @media print {
+    body { padding:0 }
+    nav,.skip { display:none }
+    figure { print-color-adjust:exact }
+    tr,figure,.metrics,article { break-inside:avoid }
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="skip" href="#results">Skip to results</a>
+  <div class="name"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Agentic Computer Use</div>
+  <nav aria-label="Scorecard"><a href="#retry">Retry</a><a href="#guest">Guest lab</a><a href="#toolkit">Offscreen tests</a><a href="#scope">Cua scope</a><a href="https://github.com/recvlab-bench/agentic-computer-use">GitHub</a></nav>
+</header>
+<main id="results">
+  <section class="replay" id="top" aria-labelledby="retry-heading">
+    <div>
+      <p class="label">Linux · multi-agent computer use</p>
+      <h1 id="retry-heading"><span>Agentic Computer</span> Use</h1>
+      <p class="intro"><strong>AI agents that work on your Linux desktop while you keep using it.</strong></p>
+      <p class="intro">Today, when an AI uses your computer, you have to sit and wait. Here, several agents work at the same time, each with its own cursor, in normal apps on one screen. You just keep typing. Want a window back? Click on it, and the agent lets go.</p>
+    </div>
+    <a class="shot" href="https://github.com/recvlab-bench/agentic-computer-use#agents-that-help-each-other">
+      <img src="help-moment.png" width="1920" height="1080" alt="Agent 1 is drawing a clock and asks: What color for the second hand? Agent 2, playing chess in another window, answers: I think red would look good.">
+      <span>Watch the videos</span>
+    </a>
+  </section>
+  <section class="replay puzzle" id="retry" aria-labelledby="puzzle-heading">
+    <div>
+      <h2 id="puzzle-heading">Try the puzzle</h2>
+      <p class="intro">A script tries to type <code>wxyz</code> in a text box. It gets confirmation for <code>wx</code>. Then the test drops the next reply.</p>
+      <p class="prompt">Would you send <code>yz</code> again?</p>
+      <p class="note">This recorded Qt test uses synthetic text. It shows why a desktop agent can’t rely on a reply alone.</p>
+    </div>
+    <div class="terminal">
+      <div class="keys"><strong>Requested</strong><code>wxyz</code></div>
+      <div class="keys"><strong>Confirmed</strong><code>wx</code></div>
+      <details>
+        <summary>Reveal the text box</summary>
+        <div class="keys"><strong>In the field</strong><code>wx<mark>y</mark></code></div>
+        <p>The field got <b>y</b> before the reply went missing. The script stopped before <b>z</b>. Appending <b>yz</b> now would give <b>wxyyz</b>.</p>
+        <details>
+          <summary>What did the retry actually do?</summary>
+          <p>The script sent the original request again with the same ID. The test router flagged it as a duplicate and left the box at <b>wxy</b>, so the final <b>z</b> is still missing.</p>
+        </details>
+      </details>
+      <details>
+        <summary>What if no letters were confirmed?</summary>
+        <p>In a second field the script requested <b>abcd</b>. The first reply went missing. The box already contained <b>a</b> and the same request ID added nothing.</p>
+      </details>
+    </div>
+  </section>
+  <div class="provenance"><strong>Check the trace</strong> <span>GitHub · <a href="https://github.com/recvlab-bench/agentic-computer-use">recvlab-bench/agentic-computer-use</a></span> <span><a href="https://github.com/recvlab-bench/agentic-computer-use/blob/main/REPRODUCE.md">REPRODUCE.md</a> · CPU case 000 · typing.jsonl · events 1520–1551</span></div>
+  <div class="hero">
+    <div>
+      <p class="label">Separate KWin experiment · v0.1</p>
+      <h2>Who gets to type?</h2>
+      <p class="intro">Three scripted writers typed into separate windows while a simulated primary user typed in a fourth. The primary receiver got all <strong>678 characters</strong> in order across four scenes.</p>
+    </div>
+    <figure>
+      <figcaption><strong>24 / 24</strong> KWin cases passed</figcaption>
+      <div class="strip" aria-hidden="true"><i class="g0"></i><i class="g0"></i><i class="g0"></i><i class="g0"></i><i class="g1"></i><i class="g1"></i><i class="g1"></i><i class="g1"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i></div>
+      <ul class="legend"><li><span class="g0"></span>Scenes <b>4</b></li><li><span class="g1"></span>Shared client <b>4</b></li><li><span class="g2"></span>GTK 4 takeover <b>8</b></li><li><span class="g3"></span>Qt 6 takeover <b>8</b></li></ul>
+    </figure>
+  </div>
+  <section id="guest">
+    <p class="label">01 &nbsp; / &nbsp; Native clients</p>
+    <div class="title"><h2>Guest lab</h2><p>Patched KWin 6.8.4 · Offline guest · 4 trials × 6 cases</p></div>
+    <dl class="metrics">
+      <div><dt>Primary characters</dt><dd>678 / 678 received</dd></div>
+      <div><dt>Competing scene requests</dt><dd>8 refused · 0 delivered</dd></div>
+      <div><dt>After 16 takeovers</dt><dd>0 stale writer keys</dd></div>
+    </dl>
+    <div class="scroll" tabindex="0" role="region" aria-label="Four scene intervals in the patched guest"><table><caption class="sr">Four scene intervals in the patched guest</caption><thead><tr><th scope="col">Scene</th><th scope="col">Primary chars</th><th scope="col">P1 ↔ P2 switches</th><th scope="col">Overlap</th><th scope="col">Busy / delivered</th><th scope="col">Pointer changes</th></tr></thead><tbody><tr><th scope="row">Default 1</th><td data-label="Primary chars">182 / 182</td><td data-label="P1 ↔ P2 switches">47</td><td data-label="Overlap">13.391 s</td><td data-label="Busy / delivered">2 / 0</td><td data-label="Pointer changes">0</td></tr><tr><th scope="row">Default 2</th><td data-label="Primary chars">182 / 182</td><td data-label="P1 ↔ P2 switches">47</td><td data-label="Overlap">13.386 s</td><td data-label="Busy / delivered">2 / 0</td><td data-label="Pointer changes">0</td></tr><tr><th scope="row">Variant A</th><td data-label="Primary chars">159 / 159</td><td data-label="P1 ↔ P2 switches">44</td><td data-label="Overlap">12.727 s</td><td data-label="Busy / delivered">2 / 0</td><td data-label="Pointer changes">0</td></tr><tr><th scope="row">Variant B</th><td data-label="Primary chars">155 / 155</td><td data-label="P1 ↔ P2 switches">46</td><td data-label="Overlap">15.167 s</td><td data-label="Busy / delivered">2 / 0</td><td data-label="Pointer changes">0</td></tr></tbody></table></div>
+    <p class="note">Two runs used the default scene and two used private variations. Overlap measures the interval shared by the four press streams; P1 and P2 are the first two scripted writers.</p>
+    <details>
+      <summary>What happened during a collision?</summary>
+      <p>A competing click and key both received busy replies in each scene. The second field changed only after release and a fresh grant. In Variant A the last primary key preceded that grant by 0.104725 seconds.</p>
+      <p>Separate shared-client tests tried both ownership orders, with 80 busy replies and 0 losing deliveries. In the takeover tests, 0 writer keys arrived between primary button press and release.</p>
+    </details>
+    <details>
+      <summary>Controls and setup differences</summary>
+      <p>The guest rejected 8 invalid inputs or evidence sets. A separate checker rejected 8 altered records and accepted 1 intact control. These controls are outside the 24 cases.</p>
+      <p>There were 4 failed setup checks before the warm-cache build. The recorded setup cleared an inherited bus variable after terminal and display checks. Reproduction requires a clean shell. Cold builds remain unmeasured.</p>
+    </details>
+    <p class="boundary"><strong>Pointer evidence comes from the trace.</strong> Coordinates matched at both ends of 4/4 scenes. The compositor logged 0 position or shape changes inside those intervals. The film omits the pointer.</p>
+  </section>
+  <section id="toolkit">
+    <p class="label">02 &nbsp; / &nbsp; In-process widgets</p>
+    <div class="title"><h2>Offscreen tests</h2><p>Qt offscreen 6.11.2 · 55 checks passed · 0 failed · 0 skipped</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Qt toolkit observations"><table><caption class="sr">Qt toolkit observations</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Edits</th><th scope="col">Clicks</th><th scope="col">Primary chars</th><th scope="col">Sentinel chars</th><th scope="col">Stable pairs</th><th scope="col">Move detected</th></tr></thead><tbody><tr><th scope="row">Meadow</th><td data-label="Edits">219</td><td data-label="Clicks">1</td><td data-label="Primary chars">142</td><td data-label="Sentinel chars">0</td><td data-label="Stable pairs">3 / 3</td><td data-label="Move detected">Yes</td></tr><tr><th scope="row">Held-out A</th><td data-label="Edits">228</td><td data-label="Clicks">1</td><td data-label="Primary chars">149</td><td data-label="Sentinel chars">0</td><td data-label="Stable pairs">3 / 3</td><td data-label="Move detected">Yes</td></tr><tr><th scope="row">Held-out B</th><td data-label="Edits">226</td><td data-label="Clicks">1</td><td data-label="Primary chars">155</td><td data-label="Sentinel chars">0</td><td data-label="Stable pairs">3 / 3</td><td data-label="Move detected">Yes</td></tr></tbody></table></div>
+    <p class="note">Each row records a separate example. The suite count includes deliberate refusals. Each stable pair compares cursor readings before and after a read, a click or a key. The movement control changed position.</p>
+    <details>
+      <summary>How the verifier handles uncertainty</summary>
+      <p>Across the three examples, lost acknowledgements produced 3 unknown and 3 partial outcomes. The widgets received edits the sender could not confirm. The test router suppressed 6 duplicate requests.</p>
+      <p>Separate checks rejected 6 crossed scenarios, run identifiers or platform labels and 2 missing traces. The sentinel column counts characters in the untouched primary field.</p>
+    </details>
+    <p class="boundary"><strong>One event loop interleaves the writers.</strong> The platform is private to the process. Samples cannot rule out movement between reads or establish physical desktop behavior.</p>
+  </section>
+  <section id="scope">
+    <p class="label">03 &nbsp; / &nbsp; Evidence limits</p>
+    <h2>How this relates to Cua</h2>
+    <div class="issues">
+      <article><h3><a href="https://github.com/trycua/cua/issues/3506">#3506 · Targeting</a></h3>
+        <p>Receiver events distinguish a busy refusal from a later successful grant. Production target binding and fallback policy remain untested.</p></article>
+      <article><h3><a href="https://github.com/trycua/cua/pull/3507">#3507 · RFC</a></h3>
+        <p>The Qt workload models acknowledgement loss and replay suppression. The RFC’s focus-race experiment uses a different stack. No upstream driver ran here.</p></article>
+      <article><h3><a href="https://github.com/trycua/cua/issues/2194">#2194 · Cursor</a></h3>
+        <p>The guest trace covers four scene intervals. The Qt movement control belongs to a separate process. A portable Wayland observer remains unproven.</p></article>
+    </div>
+  </section>
+</main>
+<footer><span>Archived observations · synthetic inputs only</span><a href="receipts.json">View numeric receipts (JSON)</a><span>SHA-256 · 397df1b552c8…</span></footer>
+</body>
+</html>

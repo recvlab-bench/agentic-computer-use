@@ -1,0 +1,33 @@
+name: Reproduction report
+description: Share a receiver result or the first setup blocker.
+title: "[Reproduction] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic text only. Omit logs, screenshots, account names, machine identifiers and local paths.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: Which experiment did you try?
+      options:
+        - Qt offscreen CPU batch
+        - Offline scorecard
+    validations:
+      required: true
+  - type: input
+    id: digest
+    attributes:
+      label: Source archive SHA-256 or release revision
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, toolkit and interpreter versions only
+  - type: textarea
+    id: result
+    attributes:
+      label: Which receiver counts matched, or which step failed first?
+      description: Include case indices and counts or one sanitized reason. Separate observed results from expectations.
+    validations:
+      required: true

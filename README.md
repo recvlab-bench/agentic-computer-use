@@ -1,0 +1,65 @@
+# Agentic Computer Use
+
+**AI agents that work on your Linux desktop while you keep using it.**
+
+Today, when an AI uses your computer, you have to sit and wait. Here, several agents work at the same time, each with its own cursor, in normal apps on one screen. You just keep typing. Want a window back? Click on it, and the agent lets go.
+
+## Agents that help each other
+
+[![Agent 1 is drawing a clock and asks: What color for the second hand? Agent 2, playing chess in another window, answers: I think red would look good.](media/agents-help-each-other-preview.gif)](media/agents-help-each-other.mp4)
+
+**[Watch the video (26 seconds)](media/agents-help-each-other.mp4)**
+
+- **Orange cursor, Agent 1:** draws a clock, then gets stuck on a color and asks for help.
+- **Green cursor, Agent 2:** leaves its chess game, picks red for Agent 1, and goes back to play its next move.
+- **White cursor, your seat at the desk:** keeps filling in a picnic budget the whole time.
+
+## Three cursors, one desktop
+
+[![Three cursors work at once on one Linux desktop: white writes code, orange fills in a web page, green edits a spreadsheet.](media/teaser-preview.gif)](media/real-plasma-desktop-demo.mp4)
+
+**[Watch the video (23 seconds)](media/real-plasma-desktop-demo.mp4)** · [4K](media/real-plasma-desktop-demo-4k.mp4)
+
+- **White cursor, your seat at the desk:** writes code and never loses its place.
+- **Orange cursor, Agent 1:** ticks boxes, types in several languages and posts a comment on a web page.
+- **Green cursor, Agent 2:** fills in a spreadsheet and drags the window across the screen.
+- **Then the white cursor clicks into the spreadsheet.** Agent 2 stops in the middle of a word and hands it over.
+
+## Want to try it?
+
+The system behind these videos is not public yet. **Star or watch this repository** to hear about it first.
+
+Read more: [Purpose](docs/notes/PURPOSE.md) · [What could this become?](docs/notes/IMAGINATION.md) · [Experiments log](docs/notes/EXPERIMENTS-LOG.md)
+
+## Open safety tests you can run today
+
+Small tests on made-up text. Each one asks a plain question.
+
+- The lost reply. The computer says it typed two letters. The box shows three. Should the agent try again? [Work it out](docs/benchmarks.md#would-you-retry-the-last-two-letters) or [open the scorecard](https://recvlab-bench.github.io/agentic-computer-use/).
+- Look before you decide. In 40 made-up cases, an agent that checks the box once before deciding ends with the exact text in 28 of 28 fields. Without the check it gets 20 of 28. The simulated user's 12 edits are all kept, and the right call is made in all 80 runs. Three deliberately bad agents are caught: one retries blindly, one keeps typing after you take over, one leaves a key held down. [Report](benchmarks/paired-receiver/REPORT.md)
+- Taking over. [Five pass/fail rules](docs/interruption-contract.md) and a [checker](tools/interruption_check.py) for what must happen when you click into an agent's window. Logs of bad behavior must fail.
+
+More details are in [docs/benchmarks.md](docs/benchmarks.md).
+
+## Run the tests
+
+You need Linux x86-64, CPython 3.14 and the libraries listed in [REPRODUCE.md](REPRODUCE.md). Start at the repository root.
+
+~~~bash
+set -eu
+(cd artifacts && sha256sum --strict -c SHA256SUMS)
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements-cpu.txt
+python -B tools/cpu.py --count 2 --keep runs/first
+~~~
+
+Expect `438` typed edits, `2` clicks and `4` passing checks. No desktop session, account or AI model is needed.
+
+## Contribute
+
+Maintained by recvlab-bench. [Run more cases](REPRODUCE.md#cpu-workload) or [report a result](https://github.com/recvlab-bench/agentic-computer-use/issues/new?template=reproduction.yml). A case number and the first unexpected count are enough.
+
+## License
+
+Code and docs are GPL-2.0-or-later. Media is CC BY 4.0. See [source and media terms](LICENSE.md).

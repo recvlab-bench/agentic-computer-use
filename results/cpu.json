@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "ed3efae36bf41511eaee1b0816160974473034cbfcf162bf24bccd294204bdd4",
+  "backend": "qt-offscreen",
+  "clicks": 240,
+  "count": 240,
+  "cpu_seconds": 207.803086,
+  "edits": 52560,
+  "environment": "local-linux-x86_64",
+  "python": "3.14.10",
+  "qt": "6.11.2",
+  "runner_sha256": "927f39c265e569f7194ab1607badb9f47c7606812572111124ec183dfb0fd574",
+  "schema": "receiver-cpu/1",
+  "start": 0,
+  "verifier_passes": 480,
+  "wall_ns": 222441177093,
+  "workload_sha256": "dcfaa22b12afcfdb4f06e0328c1e920860f5d860e1ecf82c821d07ced47465f3"
+}

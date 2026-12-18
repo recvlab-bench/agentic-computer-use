@@ -1,0 +1,39 @@
+name: Local release checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.10'
+      - name: Install Qt runtime, Linux wheels and validation tools
+        run: |
+          if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libegl1
+          fi
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements-cpu.txt
+          python -m pip install --only-binary=:all: -r requirements-check.txt modal==1.7.0
+      - name: Check packaging, receipts, workflows and the offline viewer
+        run: |
+          (cd artifacts && sha256sum --strict -c SHA256SUMS)
+          python -B tools/scorecard.py --check
+          python -B -m unittest discover -s tests -v
+      - name: Run two fresh CPU cases via the local SDK
+        run: |
+          env -i "$(command -v python)" -I -B -c 'from PySide6.QtWidgets import QApplication'
+          python -B - <<'PY'
+          import json
+          from modal_cpu import measure
+          result = measure.local(0, 2)
+          if (result["edits"], result["clicks"], result["verifier_passes"]) != (438, 2, 4):
+              raise SystemExit("incomplete CPU batch")
+          print(json.dumps(result, sort_keys=True))
+          PY
