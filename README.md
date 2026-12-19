@@ -2,7 +2,21 @@
 
 **AI agents that work on your Linux desktop while you keep using it.**
 
-Today, when an AI uses your computer, you have to sit and wait. Here, several agents work at the same time, each with its own cursor, in normal apps on one screen. You just keep typing. Want a window back? Click on it, and the agent lets go.
+Most AI agents take over your mouse, so you wait until they finish. Here, each agent has its own cursor and works beside you in ordinary apps. When you need a window, move into it. The agent there stops, even in the middle of a word.
+
+[![Claude types a list into a spreadsheet, stops at "Grocer" when a white cursor enters the window, and goes on after it leaves.](media/claude-stops-mid-word-preview.gif)](media/claude-stops-mid-word.mp4)
+
+Claude Sonnet 5.5 in real time. The white cursor is a script that stands in for a person. **[Watch it in full quality (13 seconds)](media/claude-stops-mid-word.mp4)**
+
+- **Ordinary apps, unchanged.** In this demo, Claude works from a picture of the screen, with its own pointer and keyboard. It uses no plugin, app API or accessibility support.
+- **Several agents at once.** Each one has its own window and its own cursor.
+- **You come first.** An agent stops when you enter its window, and the others can carry on.
+
+## When can I try it?
+
+I plan to release a first version in January 2027, with one agent, for KDE Plasma. To hear about it, choose **Watch → Custom → Releases** at the top of this page.
+
+Are you building computer use for Linux, or do you want this on your desktop or in your product? [Open an issue](https://github.com/recvlab-bench/agentic-computer-use/issues/new) and tell me what you need.
 
 ## Claude and Gemini on one desktop
 
@@ -14,8 +28,6 @@ Claude Sonnet 5.5 (orange) fills in a budget. Gemini 4 Neon (blue) plays two che
 
 The two models choose every action of their own cursors. The white cursor is a script that stands in for a person. Recorded in a virtual machine with a modified KWin 6.8.4, in real time, without cuts.
 
-**Known problem:** in an earlier run, Claude pressed Ctrl+O. The file dialog took the keyboard focus, and part of the letter was typed into the dialog. This is not fixed yet.
-
 ## Agents that help each other
 
 [![Agent 1 is drawing a clock and asks: What color for the second hand? Agent 2, playing chess in another window, answers: I think red would look good.](media/agents-help-each-other-preview.gif)](media/agents-help-each-other.mp4)
@@ -24,7 +36,7 @@ The two models choose every action of their own cursors. The white cursor is a s
 
 - **Orange cursor, Agent 1:** draws a clock, then gets stuck on a color and asks for help.
 - **Green cursor, Agent 2:** leaves its chess game, picks red for Agent 1, and goes back to play its next move.
-- **White cursor, your seat at the desk:** keeps filling in a picnic budget the whole time.
+- **White cursor:** keeps filling in a picnic budget the whole time.
 
 ## Three cursors, one desktop
 
@@ -32,14 +44,16 @@ The two models choose every action of their own cursors. The white cursor is a s
 
 **[Watch the video (23 seconds)](media/real-plasma-desktop-demo.mp4)** · [4K](media/real-plasma-desktop-demo-4k.mp4)
 
-- **White cursor, your seat at the desk:** writes code and never loses its place.
+- **White cursor:** writes code and never loses its place.
 - **Orange cursor, Agent 1:** ticks boxes, types in several languages and posts a comment on a web page.
 - **Green cursor, Agent 2:** fills in a spreadsheet and drags the window across the screen.
 - **Then the white cursor clicks into the spreadsheet.** Agent 2 stops in the middle of a word and hands it over.
 
-## Want to try it?
+## What doesn't work yet
 
-The system behind these videos is not public yet. **Star or watch this repository** to hear about it first.
+An agent can open a dialog that takes your keyboard focus. In one run, Claude pressed Ctrl+O while a script was typing a letter in another window, and part of the letter ended up in the file dialog. I want to fix this before the first release.
+
+Older X11 apps are not supported yet.
 
 Read more: [Purpose](docs/notes/PURPOSE.md) · [What could this become?](docs/notes/IMAGINATION.md) · [Experiments log](docs/notes/EXPERIMENTS-LOG.md)
 
