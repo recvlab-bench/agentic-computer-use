@@ -4,6 +4,18 @@
 
 Today, when an AI uses your computer, you have to sit and wait. Here, several agents work at the same time, each with its own cursor, in normal apps on one screen. You just keep typing. Want a window back? Click on it, and the agent lets go.
 
+## Claude and Gemini on one desktop
+
+[![A Linux desktop with four windows. Claude's orange cursor is in a budget spreadsheet, Gemini's blue cursor is on a chess board, and a letter is being typed in a third window.](media/claude-and-gemini-poster.png)](media/claude-and-gemini.mp4)
+
+**[Watch the video (57 seconds)](media/claude-and-gemini.mp4)**
+
+Claude Sonnet 5.5 (orange) fills in a budget. Gemini 4 Neon (blue) plays two chess moves. When the white cursor enters the spreadsheet, only Claude stops. It waits, looks at the sheet again and finishes.
+
+The two models choose every action of their own cursors. The white cursor is a script that stands in for a person. Recorded in a virtual machine with a modified KWin 6.8.4, in real time, without cuts.
+
+**Known problem:** in an earlier run, Claude pressed Ctrl+O. The file dialog took the keyboard focus, and part of the letter was typed into the dialog. This is not fixed yet.
+
 ## Agents that help each other
 
 [![Agent 1 is drawing a clock and asks: What color for the second hand? Agent 2, playing chess in another window, answers: I think red would look good.](media/agents-help-each-other-preview.gif)](media/agents-help-each-other.mp4)
