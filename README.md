@@ -39,12 +39,6 @@ Are you building computer use for Linux, or do you want this on your desktop or 
 - **Green cursor, Agent 2:** fills in a spreadsheet and drags the window across the screen.
 - **Then the white cursor clicks into the spreadsheet.** Agent 2 stops in the middle of a word and hands it over.
 
-## What doesn't work yet
-
-An agent can open a dialog that takes your keyboard focus. I want to fix this before the first release.
-
-Older X11 apps are not supported yet.
-
 Read more: [Purpose](docs/notes/PURPOSE.md) · [What could this become?](docs/notes/IMAGINATION.md) · [Experiments log](docs/notes/EXPERIMENTS-LOG.md)
 
 ## Open safety tests you can run today
