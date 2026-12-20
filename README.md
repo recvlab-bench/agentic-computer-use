@@ -4,29 +4,13 @@
 
 Most AI agents take over your mouse, so you wait until they finish. Here, each agent has its own cursor and works beside you in ordinary apps. When you need a window, move into it. The agent there stops, even in the middle of a word.
 
-[![Claude types a list into a spreadsheet, stops at "Grocer" when a white cursor enters the window, and goes on after it leaves.](media/claude-stops-mid-word-preview.gif)](media/claude-stops-mid-word.mp4)
+[![A Linux desktop with three windows. Gemini's blue cursor fills in a picnic budget, Claude's orange cursor paints a house, and a letter is typed in the third window.](media/gemini-and-claude-together-poster.png)](media/gemini-and-claude-together.mp4)
 
-Claude Sonnet 5.5 in real time. The white cursor is a script that stands in for a person. **[Watch it in full quality (13 seconds)](media/claude-stops-mid-word.mp4)**
+Gemini and Claude work in two Linux apps while a letter is typed in a third. Real time, no cuts. **[Watch the video (57 seconds)](media/gemini-and-claude-together.mp4)**
 
-- **Ordinary apps, unchanged.** In this demo, Claude works from a picture of the screen, with its own pointer and keyboard. It uses no plugin, app API or accessibility support.
+- **Ordinary apps, unchanged.** Each agent has its own pointer and keyboard.
 - **Several agents at once.** Each one has its own window and its own cursor.
 - **You come first.** An agent stops when you enter its window, and the others can carry on.
-
-## When can I try it?
-
-I plan to release a first version in January 2027, with one agent, for KDE Plasma. To hear about it, choose **Watch → Custom → Releases** at the top of this page.
-
-Are you building computer use for Linux, or do you want this on your desktop or in your product? [Open an issue](https://github.com/recvlab-bench/agentic-computer-use/issues/new) and tell me what you need.
-
-## Claude and Gemini on one desktop
-
-[![A Linux desktop with four windows. Claude's orange cursor is in a budget spreadsheet, Gemini's blue cursor is on a chess board, and a letter is being typed in a third window.](media/claude-and-gemini-poster.png)](media/claude-and-gemini.mp4)
-
-**[Watch the video (57 seconds)](media/claude-and-gemini.mp4)**
-
-Claude Sonnet 5.5 (orange) fills in a budget. Gemini 4 Neon (blue) plays two chess moves. When the white cursor enters the spreadsheet, only Claude stops. It waits, looks at the sheet again and finishes.
-
-The two models choose every action of their own cursors. The white cursor is a script that stands in for a person. Recorded in a virtual machine with a modified KWin 6.8.4, in real time, without cuts.
 
 ## Agents that help each other
 
@@ -37,6 +21,12 @@ The two models choose every action of their own cursors. The white cursor is a s
 - **Orange cursor, Agent 1:** draws a clock, then gets stuck on a color and asks for help.
 - **Green cursor, Agent 2:** leaves its chess game, picks red for Agent 1, and goes back to play its next move.
 - **White cursor:** keeps filling in a picnic budget the whole time.
+
+## When can I try it?
+
+I plan to release a first version in January 2027, with one agent, for KDE Plasma. To hear about it, choose **Watch → Custom → Releases** at the top of this page.
+
+Are you building computer use for Linux, or do you want this on your desktop or in your product? [Open an issue](https://github.com/recvlab-bench/agentic-computer-use/issues/new) and tell me what you need.
 
 ## Three cursors, one desktop
 
@@ -51,7 +41,7 @@ The two models choose every action of their own cursors. The white cursor is a s
 
 ## What doesn't work yet
 
-An agent can open a dialog that takes your keyboard focus. In one run, Claude pressed Ctrl+O while a script was typing a letter in another window, and part of the letter ended up in the file dialog. I want to fix this before the first release.
+An agent can open a dialog that takes your keyboard focus. I want to fix this before the first release.
 
 Older X11 apps are not supported yet.
 

@@ -214,9 +214,8 @@ class Automation(unittest.TestCase):
                          ["EXPERIMENTS-LOG.md", "IMAGINATION.md", "PURPOSE.md"])
         self.assertEqual(sorted(p.name for p in (ROOT / "media").iterdir()),
                          ["agents-help-each-other-poster.png", "agents-help-each-other-preview.gif",
-                          "agents-help-each-other.mp4", "claude-and-gemini-poster.png", "claude-and-gemini.mp4",
-                          "claude-stops-mid-word-preview.gif", "claude-stops-mid-word.mp4",
-                          "preview.gif", "real-plasma-desktop-demo-4k.mp4",
+                          "agents-help-each-other.mp4", "gemini-and-claude-together-poster.png",
+                          "gemini-and-claude-together.mp4", "preview.gif", "real-plasma-desktop-demo-4k.mp4",
                           "real-plasma-desktop-demo.mp4", "real-plasma-desktop-poster.png",
                           "teaser-preview.gif", "who-gets-to-type.mp4"])
         form = yaml.safe_load((ROOT / ".github/ISSUE_TEMPLATE/reproduction.yml").read_text())

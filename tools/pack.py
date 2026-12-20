@@ -18,8 +18,7 @@ artifacts/SHA256SUMS
 docs/benchmarks.md docs/help-moment.png docs/index.html docs/interruption-contract.md docs/receipts.json docs/social-card.png
 docs/notes/EXPERIMENTS-LOG.md docs/notes/IMAGINATION.md docs/notes/PURPOSE.md
 media/agents-help-each-other-poster.png media/agents-help-each-other-preview.gif media/agents-help-each-other.mp4
-media/claude-and-gemini-poster.png media/claude-and-gemini.mp4
-media/claude-stops-mid-word-preview.gif media/claude-stops-mid-word.mp4
+media/gemini-and-claude-together-poster.png media/gemini-and-claude-together.mp4
 media/preview.gif media/real-plasma-desktop-demo-4k.mp4 media/real-plasma-desktop-demo.mp4
 media/real-plasma-desktop-poster.png media/teaser-preview.gif media/who-gets-to-type.mp4
 modal_cpu.py requirements-check.txt requirements-cpu.txt
